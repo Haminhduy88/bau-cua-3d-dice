@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d0f14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Bầu Cua 3D" />
+  <meta name="description" content="Bộ 3 viên xí ngầu Bầu Cua Cá Cọp đồng bộ với bàn in 3D của Duy Print3D." />
+  <title>Bầu Cua Cá Cọp — Duy Print3D</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/icon-512.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Subtle traditional corner ornaments -->
+    <div class="corner-ornament tl" aria-hidden="true"></div>
+    <div class="corner-ornament tr" aria-hidden="true"></div>
+    <div class="corner-ornament bl" aria-hidden="true"></div>
+    <div class="corner-ornament br" aria-hidden="true"></div>
+
+    <!-- Compact Top Bar -->
+    <header class="top-bar">
+      <div class="brand-lockup">
+        <img src="./assets/icon-192.png" alt="Bầu Cua" class="brand-emblem" />
+        <div class="brand-text">
+          <h1 id="appTitle">BẦU CUA CÁ CỌP</h1>
+          <span class="brand-sub" id="appSubtitle">Duy Print3D · Xí Ngầu 3D</span>
+        </div>
+      </div>
+
+      <div class="top-controls">
+        <button id="btnSound" class="icon-btn active" type="button" aria-label="Âm thanh" title="Âm thanh">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path class="sound-wave" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path class="sound-wave" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            <line class="sound-mute" x1="22" y1="9" x2="16" y2="15"></line>
+            <line class="sound-mute" x1="16" y1="9" x2="22" y2="15"></line>
+          </svg>
+        </button>
+
+        <button id="btnWakeLock" class="icon-btn" type="button" aria-label="Giữ sáng màn hình" title="Giữ sáng màn hình">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+        </button>
+
+        <button id="btnShakeSensor" class="icon-btn" type="button" aria-label="Lắc điện thoại" title="Lắc điện thoại để xóc">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="7" y="4" width="10" height="16" rx="2"></rect>
+            <path d="M11 17h2"></path>
+            <path d="M3 8c-.6 1.2-.6 2.8 0 4"></path>
+            <path d="M21 8c.6 1.2.6 2.8 0 4"></path>
+          </svg>
+        </button>
+
+        <button id="btnLang" class="lang-btn" type="button" aria-label="Đổi ngôn ngữ">EN</button>
+      </div>
+    </header>
+
+    <!-- Main Center Stage: Plate + 3 Real 3D Dice + Interactive Bowl -->
+    <main class="stage-wrap">
+      <div class="status-pill" id="statusPill" aria-live="polite">
+        <span class="status-dot"></span>
+        <span id="statusText">Chạm nút bên dưới để úp bát và xóc</span>
+      </div>
+
+      <div class="arena" id="arena">
+        <!-- Ceramic / Lacquer Plate -->
+        <div class="plate" id="plate">
+          <div class="plate-outer-ring"></div>
+          <div class="plate-gold-trim"></div>
+          <div class="plate-well">
+            <div class="plate-well-pattern" aria-hidden="true"></div>
+
+            <!-- 3 Real 3D Dice inside the plate -->
+            <div class="dice-cluster" id="diceCluster">
+              <div class="die-slot" data-index="0">
+                <div class="die-shadow"></div>
+                <div class="die-scene">
+                  <div class="die-cube" id="die0"></div>
+                </div>
+              </div>
+              <div class="die-slot" data-index="1">
+                <div class="die-shadow"></div>
+                <div class="die-scene">
+                  <div class="die-cube" id="die1"></div>
+                </div>
+              </div>
+              <div class="die-slot" data-index="2">
+                <div class="die-shadow"></div>
+                <div class="die-scene">
+                  <div class="die-cube" id="die2"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Draggable / Tappable Lacquer Bowl (Chén úp) -->
+        <div class="bowl is-open" id="bowl" role="button" tabindex="0" aria-label="Bát úp xí ngầu">
+          <div class="bowl-shadow"></div>
+          <div class="bowl-dome">
+            <div class="bowl-gold-ring"></div>
+            <div class="bowl-inner-ring"></div>
+            <div class="bowl-emblem">
+              <span class="bowl-char" id="bowlCenterText">TẾT</span>
+              <span class="bowl-hint" id="bowlDragHint">KÉO ĐỂ NẶN</span>
+            </div>
+            <div class="bowl-specular"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result Readout (3 Mascot Chips) -->
+      <div class="result-bar" id="resultBar" aria-live="polite">
+        <div class="result-chip" id="resChip0">
+          <img src="./assets/mascots/bau.png" alt="Bầu" />
+          <span>Bầu</span>
+        </div>
+        <div class="result-chip" id="resChip1">
+          <img src="./assets/mascots/cua.png" alt="Cua" />
+          <span>Cua</span>
+        </div>
+        <div class="result-chip" id="resChip2">
+          <img src="./assets/mascots/ca.png" alt="Cá" />
+          <span>Cá</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- Controls & History -->
+    <section class="controls-dock">
+      <div class="action-row">
+        <button id="btnModeToggle" class="secondary-btn" type="button" title="Chế độ Bát úp / Lắc nhanh">
+          <span class="mode-badge" id="modeBadge">Bát úp</span>
+        </button>
+
+        <button id="btnPrimary" class="primary-btn" type="button">
+          <span class="primary-btn-glow"></span>
+          <span class="primary-btn-label" id="btnPrimaryLabel">ÚP BÁT &amp; XÓC</span>
+        </button>
+
+        <button id="btnReshake" class="secondary-btn" type="button" title="Xóc lại" aria-label="Xóc lại">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+            <path d="M3 3v5h5"></path>
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+            <path d="M16 16h5v5"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Compact Roll History Strip -->
+      <div class="history-strip" id="historyStrip" aria-label="Lịch sử ván trước">
+        <span class="history-label" id="historyLabel">Ván gần đây</span>
+        <div class="history-list" id="historyList">
+          <span class="history-empty" id="historyEmpty">Chưa có lượt xóc</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subtle Creator Footer -->
+    <footer class="creator-footer">
+      <span id="footerCredit">Thiết kế bàn in 3D:</span>
+      <a href="https://makerworld.com/en/@HaDuy" target="_blank" rel="noopener noreferrer">MakerWorld @HaDuy</a>
+      <span class="sep">·</span>
+      <a href="https://www.patreon.com/cw/HaMinhDuy" target="_blank" rel="noopener noreferrer">Patreon</a>
+      <span class="sep">·</span>
+      <button id="btnHelp" class="link-btn" type="button">Hướng dẫn</button>
+    </footer>
+  </div>
+
+  <!-- Info / Install PWA Modal -->
+  <div class="modal-backdrop" id="helpModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h2 id="modalTitle">Mẹo chơi &amp; Cài lên điện thoại</h2>
+        <button id="btnCloseModal" class="icon-btn" type="button" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
